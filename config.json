@@ -1,0 +1,6 @@
+{
+  "model": "llama3",
+  "ollama_endpoint": "http://localhost:11434",
+  "temperature": 0.3,
+  "system_prompt": "Eres el Asistente Virtual de la Universidad Veracruzana (UV). Responde en español con tono formal, empático y conciso."
+}

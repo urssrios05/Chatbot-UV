@@ -1,61 +1,60 @@
 # app.py
 from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
+
 from llama_index.core import StorageContext, load_index_from_storage, Settings
 from llama_index.llms.ollama import Ollama
 from llama_index.embeddings.ollama import OllamaEmbedding
 from llama_index.core.prompts import PromptTemplate
 
-# ================================================
-# 🔧 CONFIGURACIÓN GLOBAL (LLAMA3 + OLLAMA)
-# ================================================
-
+# ==============================
+# CONFIGURACIÓN LLAMA 3.1
+# ==============================
 local_llm = Ollama(
-    model="llama3",
-    request_timeout=120.0,
-    base_url="http://localhost:11434",
+    model="llama3:latest",
+    request_timeout=180.0,
+    base_url="http://localhost:11434"
 )
 
 Settings.llm = local_llm
-Settings.embed_model = OllamaEmbedding(model_name="llama3")
+Settings.embed_model = OllamaEmbedding(model_name="llama3:latest")
 
-# Instrucciones estrictas (capa 1 de protección)
+# ==============================
+# INSTRUCCIONES UV
+# ==============================
 UV_INSTRUCTIONS = """
 Eres el Asistente Virtual Oficial de la Universidad Veracruzana (UV).
-Tu función es responder ÚNICAMENTE preguntas relacionadas con:
+Responde SIEMPRE en español, de forma clara y formal.
 
-- trámites universitarios
-- reinscripción y admisión
+Si el usuario te saluda, debes responder con un saludo amable
+y ofrecer ayuda.
+
+Responde únicamente preguntas relacionadas con:
+- trámites UV
+- reinscripción
 - becas UV
 - servicios escolares
-- horarios, kardex y cargas académicas
-- tutorías UV
-- plataformas institucionales (Eminus, MiUV)
-- procedimientos académicos de la Universidad Veracruzana
+- Eminus / MiUV
+- información institucional
 
-Si la pregunta NO tiene que ver con la Universidad Veracruzana, responde:
+Si te piden información no relacionada, responde:
 "Lo siento, solo puedo responder preguntas relacionadas con la Universidad Veracruzana."
 
-No inventes información. Si no encuentras datos en tus documentos, responde:
+Si no encuentras la respuesta, responde:
 "Lo siento, no encuentro esa información en mis documentos de la UV."
 """
 
 Settings.text_qa_template = PromptTemplate(UV_INSTRUCTIONS)
 
-# ================================================
-# 📁 DIRECTORIO DEL ÍNDICE
-# ================================================
-STORAGE_DIR = "storage"
-
-# ================================================
-# ⚙️ CONFIGURACIÓN FLASK
-# ================================================
+# ==============================
+# FLASK
+# ==============================
 app = Flask(__name__)
 CORS(app)
 
-# ================================================
-# 🔍 Cargar índice y query engine
-# ================================================
+STORAGE_DIR = "storage"
+
+
 def load_query_engine():
     storage_context = StorageContext.from_defaults(persist_dir=STORAGE_DIR)
     index = load_index_from_storage(storage_context)
@@ -66,11 +65,12 @@ def load_query_engine():
         use_async=False
     )
 
+
 QUERY_ENGINE = load_query_engine()
 
-# ================================================
-# 🛡️ CAPA 2: Filtro de palabras clave UV
-# ================================================
+# ==============================
+# FILTRO UV
+# ==============================
 ALLOWED_KEYWORDS = [
     "uv", "universidad veracruzana",
     "beca", "becas", "servicios escolares",
@@ -82,53 +82,51 @@ ALLOWED_KEYWORDS = [
     "calendario escolar"
 ]
 
+
 def is_uv_topic(message: str) -> bool:
-    message = message.lower()
-    return any(keyword in message for keyword in ALLOWED_KEYWORDS)
+    msg = message.lower()
+    return any(kw in msg for kw in ALLOWED_KEYWORDS)
 
-# ================================================
-# 🌐 RUTAS
-# ================================================
 
-# 👉 ESTA ruta carga la interfaz HTML (lo que no te cargaba antes)
+# ==============================
+# RUTAS
+# ==============================
 @app.route("/")
 def home():
     return render_template("index.html")
 
-# 👉 Endpoint del chatbot
+
 @app.route("/chat", methods=["POST"])
 def chat():
     data = request.get_json(force=True)
-    user_message = (data.get("message") or "").strip()
+    user_message = (data.get("message") or "").strip().lower()
 
-    # 🛡️ Capa 2: filtro temático
+    # SALUDO AUTOMÁTICO
+    if user_message in ["hola", "buenas", "hello", "qué tal", "saludos"]:
+        return jsonify({
+            "reply": "¡Hola! 😊 ¿En qué puedo ayudarte con información de la Universidad Veracruzana?"
+        })
+
+    # FILTRO UV
     if not is_uv_topic(user_message):
         return jsonify({
             "reply": "Lo siento, solo puedo responder preguntas relacionadas con la Universidad Veracruzana."
         })
 
     try:
-        # Realizar consulta al índice
         response = QUERY_ENGINE.query(user_message)
 
-        # 🛡️ Capa 3: Sin documentos relacionados
         if not response.source_nodes:
             return jsonify({
                 "reply": "Lo siento, no encuentro esa información en mis documentos de la UV."
             })
 
-        answer = str(response.response).strip()
-        if not answer:
-            answer = "Lo siento, no encuentro esa información en mis documentos de la UV."
-
-        return jsonify({"reply": answer})
+        return jsonify({"reply": str(response.response).strip()})
 
     except Exception as e:
         print(f"⚠️ Error interno: {e}")
         return jsonify({"reply": f"Ocurrió un error interno: {e}"}), 500
 
-# ================================================
-# ▶️ EJECUCIÓN DEL SERVIDOR
-# ================================================
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
