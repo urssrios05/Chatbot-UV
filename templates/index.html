@@ -1,36 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chatbot UV</title>
-    <link rel="stylesheet" href="/static/style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asistente Virtual UV</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    <div class="page-background">
-
-        <div class="chat-window">
-
-            <!-- Header -->
-            <div class="header">
-                <img src="https://www.uv.mx/sgc/files/2021/06/uv.png" class="logo">
-                <h2>Asistente Virtual UV</h2>
-            </div>
-
-            <!-- Chat -->
-            <div id="chat-box" class="chat-box"></div>
-
-            <!-- Input -->
-            <div class="input-area">
-                <input type="text" id="user-input" placeholder="Escribe tu pregunta aquí...">
-                <button id="send-btn">Enviar</button>
-            </div>
-
-        </div>
-
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand__logo" src="{{ url_for('static', filename='img/uv-logo.png') }}" alt="UV">
+      <div class="brand__text">
+        <div class="brand__title">Asistente Virtual UV</div>
+        <div class="brand__subtitle">Universidad Veracruzana</div>
+      </div>
     </div>
+  </header>
 
-    <script src="/static/script.js"></script>
+  <main class="app">
+    <section id="chat" class="chat" aria-label="Chat">
+      <!-- Mensajes aquí -->
+    </section>
+
+    <footer class="composer">
+      <input id="userInput" class="composer__input" type="text" placeholder="Escribe tu pregunta aquí..." />
+      <button id="sendBtn" class="composer__btn">Enviar</button>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

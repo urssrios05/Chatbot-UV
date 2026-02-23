@@ -1,118 +1,152 @@
-/* Fondo general gris */
-body, html {
-    margin: 0;
-    padding: 0;
-    background: #D6D6D6;
-    height: 100%;
-    font-family: Arial, sans-serif;
+:root{
+  --uv-green: #0B5A3C;
+  --uv-green-2: #0A4B33;
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --user: #2563EB;
+  --bot: #FFFFFF;
+  --shadow: 0 10px 25px rgba(2, 6, 23, .08);
 }
 
-/* Centrar ventana principal */
-.page-background {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
 }
 
-/* Ventana principal */
-.chat-window {
-    width: 800px;
-    height: 600px;
-    background: #FFFFFF;
-    border-radius: 10px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.3);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+/* Barra superior */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(90deg, var(--uv-green), var(--uv-green-2));
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
 }
 
-/* Header superior */
-.header {
-    background: #004B2D; /* Verde UV institucional */
-    color: white;
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.logo {
-    width: 45px;
+.brand__logo{
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 6px;
 }
 
-/* Contenedor de mensajes */
-.chat-box {
-    flex: 1;
-    padding: 20px;
-    overflow-y: auto;
-    background: #ECECEC;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.brand__title{
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: .2px;
 }
 
-/* Estilos de los mensajes */
-.message {
-    max-width: 65%;
-    padding: 12px 16px;
-    border-radius: 18px;
-    line-height: 1.4;
-    font-size: 15px;
+.brand__subtitle{
+  font-size: 12px;
+  color: rgba(255,255,255,.85);
 }
 
-/* Mensaje del usuario (azul) */
-.user-message {
-    background: #1A73E8;
-    color: white;
-    align-self: flex-end;
-    border-bottom-right-radius: 5px;
+/* App full height */
+.app{
+  height: calc(100vh - 72px); /* ajusta si tu header crece */
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
 }
 
-/* Mensaje del bot (blanco) */
-.bot-message {
-    background: #FFFFFF;
-    color: #000;
-    border: 1px solid #CCC;
-    align-self: flex-start;
-    border-bottom-left-radius: 5px;
+/* Chat */
+.chat{
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
 }
 
-/* Indicador “escribiendo…” */
-.typing {
-    font-style: italic;
-    opacity: 0.7;
+.msg{
+  display: flex;
+  margin: 10px 0;
+}
+
+.msg--user{ justify-content: flex-end; }
+.msg--bot{ justify-content: flex-start; }
+
+.bubble{
+  max-width: min(780px, 88%);
+  padding: 12px 14px;
+  border-radius: 14px;
+  line-height: 1.35;
+  font-size: 15px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.msg--user .bubble{
+  background: var(--user);
+  color: white;
+  border-bottom-right-radius: 6px;
+}
+
+.msg--bot .bubble{
+  background: var(--bot);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 6px;
 }
 
 /* Input */
-.input-area {
-    padding: 15px;
-    display: flex;
-    gap: 10px;
-    background: #F0F0F0;
+.composer{
+  display: flex;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: var(--shadow);
 }
 
-#user-input {
-    flex: 1;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #999;
-    font-size: 15px;
+.composer__input{
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 12px;
+  font-size: 15px;
+  outline: none;
 }
 
-#send-btn {
-    background: #004B2D;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    transition: 0.2s ease;
+.composer__input:focus{
+  border-color: rgba(37,99,235,.6);
 }
 
-/* Hover efecto */
-#send-btn:hover {
-    background: #00663D;
+.composer__btn{
+  border: 0;
+  background: var(--uv-green);
+  color: white;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.composer__btn:hover{
+  filter: brightness(1.05);
 }
