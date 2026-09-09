@@ -1,0 +1,154 @@
+{
+  "uv_oficial": {
+    "title": "Sitio oficial Universidad Veracruzana",
+    "url": "https://www.uv.mx",
+    "keywords": [
+      "uv",
+      "universidad veracruzana",
+      "portal uv",
+      "sitio oficial uv",
+      "pagina uv",
+      "web uv",
+      "inicio uv",
+      "pagina principal uv",
+      "universidad uv oficial",
+      "portal institucional uv"
+    ]
+  },
+
+  "aspirantes": {
+    "title": "Aspirantes UV",
+    "url": "https://www.uv.mx/aspirantes/",
+    "keywords": [
+      "aspirantes",
+      "ingreso",
+      "nuevo ingreso",
+      "admisiones",
+      "convocatoria aspirantes",
+      "examen de ingreso",
+      "registro aspirantes",
+      "proceso de admision",
+      "preinscripcion aspirantes",
+      "ingresar a la uv"
+    ]
+  },
+
+  "oferta_educativa": {
+    "title": "Oferta Educativa UV",
+    "url": "https://www.uv.mx/ofertaeducativa/",
+    "keywords": [
+      "oferta educativa",
+      "ofertaeducativa",
+      "carreras",
+      "licenciaturas uv",
+      "programas educativos",
+      "planes de estudio",
+      "catalogo de carreras",
+      "que carreras hay",
+      "opciones de estudio uv",
+      "carreras disponibles uv"
+    ]
+  },
+
+  "estudiantes": {
+    "title": "Portal de Estudiantes UV",
+    "url": "https://www.uv.mx/estudiantes/",
+    "keywords": [
+      "estudiantes",
+      "portal estudiantes",
+      "alumnos uv",
+      "servicios estudiantes",
+      "informacion para estudiantes",
+      "tramites estudiantes",
+      "estudiantes uv portal",
+      "atencion a estudiantes",
+      "vida estudiantil uv",
+      "recursos para estudiantes"
+    ]
+  },
+
+  "becas": {
+    "title": "Becas y estímulos (Estudiantes UV)",
+    "url": "https://www.uv.mx/estudiantes/becas-y-estimulos/",
+    "keywords": [
+      "becas",
+      "becas y estimulos",
+      "estímulos",
+      "apoyos economicos",
+      "convocatoria becas",
+      "becas estudiantes uv",
+      "apoyo economico uv",
+      "beca alimentaria",
+      "beca de manutencion",
+      "resultado de becas"
+    ]
+  },
+
+  "directorio_secretarias": {
+    "title": "Directorio de Secretarías de Facultad",
+    "url": "https://www.uv.mx/estudiantes/directorio-secretarias-facultad/",
+    "keywords": [
+      "directorio secretarias",
+      "secretarias",
+      "directorio",
+      "secretaria de facultad",
+      "contacto facultad",
+      "directorio de facultades",
+      "telefono secretaria",
+      "correo secretaria",
+      "contacto servicios escolares",
+      "ubicacion secretaria"
+    ]
+  },
+
+  "posgrado": {
+    "title": "Posgrado UV",
+    "url": "https://www.uv.mx/posgrado/",
+    "keywords": [
+      "posgrado",
+      "maestria",
+      "doctorado",
+      "especialidad",
+      "programas de posgrado",
+      "convocatoria posgrado",
+      "admision posgrado",
+      "oferta de posgrados",
+      "requisitos posgrado",
+      "inscripcion posgrado"
+    ]
+  },
+
+  "eminus": {
+    "title": "Eminus 4 (UV)",
+    "url": "https://eminus.uv.mx/eminus4/",
+    "keywords": [
+      "eminus",
+      "eminus4",
+      "plataforma eminus",
+      "aula virtual",
+      "clases en linea",
+      "campus virtual",
+      "ingresar a eminus",
+      "tareas eminus",
+      "curso en eminus",
+      "acceso aula eminus"
+    ]
+  },
+
+  "miuv": {
+    "title": "MiUV (DSIA) - Inicio de sesión",
+    "url": "https://dsia.uv.mx/miuv/escritorio/login.aspx",
+    "keywords": [
+      "miuv",
+      "mi uv",
+      "dsia",
+      "iniciar sesion miuv",
+      "acceso miuv",
+      "portal miuv",
+      "login miuv",
+      "cuenta institucional uv",
+      "entrar a miuv",
+      "sistema miuv"
+    ]
+  }
+}

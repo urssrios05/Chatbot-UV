@@ -1,34 +1,99 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Asistente Virtual UV</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asistente Virtual UV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+<script>
+  // Fija el tema antes del primer pintado para evitar parpadeos.
+  (function () {
+    try {
+      var stored = localStorage.getItem("uv-chat-theme");
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", stored || (prefersDark ? "dark" : "light"));
+    } catch (err) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+</script>
 </head>
-
 <body>
-  <header class="topbar">
+
+<div class="app">
+
+  <header class="chat-header">
     <div class="brand">
-      <img class="brand__logo" src="{{ url_for('static', filename='img/uv-logo.png') }}" alt="UV">
-      <div class="brand__text">
-        <div class="brand__title">Asistente Virtual UV</div>
-        <div class="brand__subtitle">Universidad Veracruzana</div>
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="mark-green" d="M24 4c4 6 4 11 0 15-4-4-4-9 0-15z"></path>
+        <path class="mark-blue" d="M12 16c6 2 9.5 6 9.5 11S18 36 12 38c-1-8-1-16 0-22z"></path>
+        <path class="mark-green" d="M36 16c-6 2-9.5 6-9.5 11S30 36 36 38c1-8 1-16 0-22z"></path>
+      </svg>
+      <div class="brand-text">
+        <h1>Asistente Virtual UV</h1>
+        <p>Tutor institucional &middot; Universidad Veracruzana</p>
       </div>
+    </div>
+    <div class="header-actions">
+      <span class="status-pill"><span class="status-dot"></span>En línea</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/>
+          </g>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main class="app">
-    <section id="chat" class="chat" aria-label="Chat">
-      <!-- Mensajes aquí -->
-    </section>
+  <div class="ribbon" aria-hidden="true">
+    <svg viewBox="0 0 400 24" preserveAspectRatio="none">
+      <path class="ribbon-blue" d="M0,24 C100,4 160,4 220,14 C280,24 340,20 400,4 L400,24 Z"></path>
+      <path class="ribbon-green" d="M0,24 C90,10 150,16 210,20 C270,24 330,14 400,10 L400,24 Z"></path>
+    </svg>
+  </div>
 
-    <footer class="composer">
-      <input id="userInput" class="composer__input" type="text" placeholder="Escribe tu pregunta aquí..." />
-      <button id="sendBtn" class="composer__btn">Enviar</button>
-    </footer>
+  <main class="chat-shell">
+
+    <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversación"></div>
+
+    <div class="suggestions" id="suggestions" aria-label="Preguntas sugeridas">
+      <button class="chip" type="button" data-q="¿Cómo solicito una beca?">¿Cómo solicito una beca?</button>
+      <button class="chip" type="button" data-q="¿Cómo entro a MiUV?">¿Cómo entro a MiUV?</button>
+      <button class="chip" type="button" data-q="¿Cómo hago una baja temporal?">¿Cómo hago una baja temporal?</button>
+      <button class="chip" type="button" data-q="¿Qué exámenes finales existen?">¿Qué exámenes finales existen?</button>
+    </div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <input
+        id="input"
+        type="text"
+        name="message"
+        placeholder="Escribe tu pregunta sobre la UV…"
+        aria-label="Escribe tu pregunta"
+        maxlength="500"
+        required
+      >
+      <button class="send-btn" type="submit" aria-label="Enviar pregunta">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M3 11.5L20 4l-6.5 17-2.8-7.2L3 11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+
+    <p class="disclaimer">El Asistente Virtual UV puede cometer errores. Verifica trámites importantes en las fuentes oficiales.</p>
+
   </main>
 
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</div>
+
+<script src="/static/script.js"></script>
 </body>
 </html>
